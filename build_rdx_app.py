@@ -2,21 +2,54 @@ import json
 import os
 import re
 import shutil
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SOURCE_CANDIDATES = [
-    ROOT / "stitch_rdx_whatsapp_android_clone",
-    ROOT,
-]
+EXTRACT_DIR = ROOT / "_stitch_extracted"
 WWW_DIR = ROOT / "www"
 
 
+def maybe_extract_zip():
+    for zp in ROOT.rglob("*.zip"):
+        if "node_modules" in zp.parts or "android" in zp.parts or ".git" in zp.parts:
+            continue
+        try:
+            with zipfile.ZipFile(zp, "r") as zf:
+                names = zf.namelist()
+                if any(n.endswith("code.html") for n in names):
+                    if EXTRACT_DIR.exists():
+                        shutil.rmtree(EXTRACT_DIR)
+                    EXTRACT_DIR.mkdir(parents=True, exist_ok=True)
+                    zf.extractall(EXTRACT_DIR)
+                    print(f"Extracted Stitch zip: {zp}")
+                    return
+        except zipfile.BadZipFile:
+            continue
+
+
 def find_source_root() -> Path:
-    for c in SOURCE_CANDIDATES:
-        if (c / "chats" / "code.html").exists():
+    candidates = [
+        ROOT / "stitch_rdx_whatsapp_android_clone",
+        EXTRACT_DIR / "stitch_rdx_whatsapp_android_clone",
+        EXTRACT_DIR,
+        ROOT,
+    ]
+    for c in candidates:
+        if c.exists() and (c / "chats" / "code.html").exists():
             return c
-    raise FileNotFoundError("chats/code.html nahi mila. Repo me stitch_rdx_whatsapp_android_clone folder check karo.")
+
+    # Fallback: search anywhere in repo for a folder containing code.html files
+    for p in ROOT.rglob("code.html"):
+        if any(skip in p.parts for skip in ("node_modules", "android", ".git", "www")):
+            continue
+        parent = p.parent.parent
+        if any((d / "code.html").exists() for d in parent.iterdir() if d.is_dir()):
+            return parent
+
+    raise FileNotFoundError(
+        "Koi code.html screens nahi mile. Repo me stitch_rdx_whatsapp_android_clone folder ya .zip upload karo."
+    )
 
 
 def extract_body(html: str) -> str:
@@ -40,7 +73,10 @@ def copy_assets(src: Path, dst: Path):
 
 
 def build():
+    maybe_extract_zip()
     src = find_source_root()
+    print(f"Using source root: {src}")
+
     if WWW_DIR.exists():
         shutil.rmtree(WWW_DIR)
     WWW_DIR.mkdir(parents=True, exist_ok=True)
