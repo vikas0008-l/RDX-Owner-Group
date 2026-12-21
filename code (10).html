@@ -1,0 +1,527 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chats — RDX Chat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'whatsapp-green': '#1DAB61',
+        'whatsapp-teal': '#008069',
+        'chat-wallpaper': '#EFEAE2',
+        'bubble-outgoing': '#D9FDD3',
+        'bubble-incoming': '#FFFFFF',
+        'nav-pill': '#D8FDD2',
+        'nav-pill-text': '#0A3622',
+        'search-pill': '#F0F2F5',
+        'read-tick': '#53BDEB',
+        'owner-gold': '#B45309',
+        'owner-gold-bg': '#FEF3C7',
+        'encryption-bg': '#FFF5C4',
+        'encryption-text': '#54656F',
+        'light-primary': '#006552',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#008069',
+        'light-on-primary-container': '#D8FFF1',
+        'light-secondary': '#006D3A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8FDD2',
+        'light-on-secondary-container': '#0A3622',
+        'light-tertiary': '#8E4232',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111B21',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E9EDEF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F0F2F5',
+        'light-surface-container-high': '#E9EDEF',
+        'light-surface-container-highest': '#D9E4EC',
+        'light-on-surface': '#111B21',
+        'light-surface-variant': '#E9EDEF',
+        'light-on-surface-variant': '#54656F',
+        'light-outline': '#667781',
+        'light-outline-variant': '#D1D7DB',
+        'light-inverse-surface': '#202C33',
+        'light-inverse-on-surface': '#E9EDEF',
+        'light-inverse-primary': '#76D8BD',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#76D8BD',
+        'dark-on-primary': '#00382C',
+        'dark-primary-container': '#008069',
+        'dark-on-primary-container': '#D8FFF1',
+        'dark-secondary': '#5EDE8E',
+        'dark-on-secondary': '#00391B',
+        'dark-secondary-container': '#005141',
+        'dark-on-secondary-container': '#D8FFF1',
+        'dark-tertiary': '#FFB4A5',
+        'dark-on-tertiary': '#5A1B0F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B141A',
+        'dark-on-background': '#E9EDEF',
+        'dark-surface': '#0B141A',
+        'dark-surface-dim': '#0B141A',
+        'dark-surface-bright': '#202C33',
+        'dark-surface-container-lowest': '#080E12',
+        'dark-surface-container-low': '#111B21',
+        'dark-surface-container': '#1F2C34',
+        'dark-surface-container-high': '#233138',
+        'dark-surface-container-highest': '#2A3942',
+        'dark-on-surface': '#E9EDEF',
+        'dark-surface-variant': '#202C33',
+        'dark-on-surface-variant': '#8696A0',
+        'dark-outline': '#8696A0',
+        'dark-outline-variant': '#2A3942',
+        'dark-inverse-surface': '#E9EDEF',
+        'dark-inverse-on-surface': '#111B21',
+        'dark-inverse-primary': '#006B58',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'row-py': '12px',
+        'page-px': '16px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container text-light-on-surface font-body antialiased">
+  <div class="max-w-[430px] mx-auto min-h-[884px] bg-light-surface flex flex-col relative shadow-sm" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface px-page-px h-16 flex items-center justify-between">
+      <h1 class="font-headline text-headline-lg text-whatsapp-teal tracking-tight" data-design-text-token="headline-lg">RDX Chat</h1>
+      <div class="flex items-center gap-1">
+        <button type="button" aria-label="Scan QR code" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">qr_code_scanner</span>
+        </button>
+        <button type="button" aria-label="Open camera" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_camera</span>
+        </button>
+        <div class="relative">
+          <button id="menu-btn" type="button" aria-label="More options" aria-expanded="false" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">more_vert</span>
+          </button>
+          <ul id="overflow-menu" role="menu" hidden class="absolute right-0 top-12 w-52 bg-light-surface rounded-md shadow-lg border border-light-surface-dim py-1.5 z-30">
+            <li role="none">
+              <a href="../new-chat/NewChat.html" role="menuitem" class="block px-4 py-2.5 text-body-lg text-light-on-surface hover:bg-light-surface-container-low">
+                <span data-design-text-token="body-lg">New group</span>
+              </a>
+            </li>
+            <li role="none">
+              <a href="../settings/Settings.html" role="menuitem" class="block px-4 py-2.5 text-body-lg text-light-on-surface hover:bg-light-surface-container-low">
+                <span data-design-text-token="body-lg">Settings</span>
+              </a>
+            </li>
+            <li role="none">
+              <a href="../privacy-account/PrivacyAndAccount.html" role="menuitem" class="block px-4 py-2.5 text-body-lg text-light-on-surface hover:bg-light-surface-container-low">
+                <span data-design-text-token="body-lg">Privacy &amp; Account</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search Bar + Filter Chips -->
+    <div class="px-page-px pb-3 flex flex-col gap-3 bg-light-surface">
+      <form role="search" onsubmit="return false;" class="w-full flex items-center gap-3 rounded-full bg-search-pill px-4 py-2.5" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard">
+        <span class="material-symbols-outlined text-light-on-surface-variant text-headline-md" aria-hidden="true">search</span>
+        <input id="chat-search" type="search" aria-label="Search chats" placeholder="Ask or search…" class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+      </form>
+
+      <div role="tablist" aria-label="Chat filters" class="flex items-center gap-2 overflow-x-auto pb-0.5" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <button role="tab" type="button" aria-selected="true" data-filter="all" class="filter-chip px-3.5 py-1.5 rounded-full bg-nav-pill text-nav-pill-text font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">All</span>
+        </button>
+        <button role="tab" type="button" aria-selected="false" data-filter="unread" class="filter-chip px-3.5 py-1.5 rounded-full bg-search-pill text-light-on-surface-variant font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Unread</span>
+        </button>
+        <button role="tab" type="button" aria-selected="false" data-filter="favorites" class="filter-chip px-3.5 py-1.5 rounded-full bg-search-pill text-light-on-surface-variant font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Favorites</span>
+        </button>
+        <button role="tab" type="button" aria-selected="false" data-filter="groups" class="filter-chip px-3.5 py-1.5 rounded-full bg-search-pill text-light-on-surface-variant font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Groups</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Chat List -->
+    <main class="flex-1 flex flex-col pb-24">
+      <ul id="chat-list" class="divide-y divide-transparent">
+        <!-- Permanent Pinned Owner Chat -->
+        <li data-chat-name="vikas rdx owner help" data-pinned="true" data-unread="false" data-favorite="false" data-group="false">
+          <a href="../individual-chat/IndividualChat.html" class="px-page-px py-row-py flex items-center gap-3 hover:bg-light-surface-container-low active:bg-light-surface-container transition-colors duration-state-change">
+            <div class="relative w-12 h-12 shrink-0">
+              <img src="images/image_1.png" alt="Vikas RDX Owner Help" class="w-12 h-12 rounded-full object-cover">
+              <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-owner-gold-bg border border-light-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-label-sm text-owner-gold" style="font-variation-settings: &#39;FILL&#39; 1; font-size: 11px;" aria-hidden="true">crown</span>
+              </span>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1 min-w-0">
+                  <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Vikas RDX Owner Help</span>
+                  <span class="material-symbols-outlined text-owner-gold shrink-0" style="font-variation-settings: &#39;FILL&#39; 1; font-size: 16px;" aria-hidden="true">crown</span>
+                  <span class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-owner-gold-bg text-owner-gold font-label text-label-sm shrink-0" data-design-text-token="label-sm">OWNER</span>
+                </div>
+                <span class="font-label text-label-md text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-md">Pinned</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-whatsapp-green shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-md text-whatsapp-teal truncate" data-design-text-token="body-md">online</span>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="fav-indicator material-symbols-outlined text-title-md text-owner-gold" hidden aria-label="Favorite chat" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+                  <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-label="Permanently pinned chat" style="font-variation-settings: &#39;FILL&#39; 1;">keep</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </li>
+
+        <!-- Permanent Pinned Official Owner Group -->
+        <li data-chat-name="rdx owner group" data-pinned="true" data-unread="false" data-favorite="false" data-group="true" data-official="true">
+          <a href="../group-chat/GroupChat.html?group=owner" class="px-page-px py-row-py flex items-center gap-3 bg-light-surface-container-low border-l-4 border-whatsapp-teal hover:bg-light-surface-container transition-colors duration-state-change">
+            <div class="relative w-12 h-12 shrink-0">
+              <img src="images/image_1.png" alt="RDX Owner Group" class="w-12 h-12 rounded-full object-cover">
+              <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-whatsapp-teal border border-light-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-light-on-primary" style="font-variation-settings: &#39;FILL&#39; 1; font-size: 10px;" aria-hidden="true">verified</span>
+              </span>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1 min-w-0">
+                  <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">RDX Owner Group</span>
+                  <span class="material-symbols-outlined text-whatsapp-teal shrink-0" style="font-variation-settings: &#39;FILL&#39; 1; font-size: 16px;" aria-hidden="true">verified</span>
+                  <span class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-light-surface-dim text-light-on-surface-variant font-label text-label-sm shrink-0" data-design-text-token="label-sm">OFFICIAL</span>
+                </div>
+                <span class="font-label text-label-md text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-md">Pinned</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-body-md text-light-on-surface-variant truncate" data-design-text-token="body-md">Official RDX Chat community · Everyone</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="fav-indicator material-symbols-outlined text-title-md text-owner-gold" hidden aria-label="Favorite chat" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+                  <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-label="Permanently pinned official group" style="font-variation-settings: &#39;FILL&#39; 1;">keep</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Long-press Chat Context Menu -->
+      <div id="chat-context-menu" role="menu" hidden class="fixed z-40 w-52 bg-light-surface rounded-md shadow-lg border border-light-surface-dim py-1.5">
+        <button id="toggle-favorite-btn" type="button" role="menuitem" class="w-full text-left px-4 py-2.5 flex items-center gap-3 text-body-lg text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">favorite_border</span>
+          <span id="toggle-favorite-label" data-design-text-token="body-lg">Add to Favorites</span>
+        </button>
+      </div>
+
+      <!-- Filter-Specific Empty State (Unread / Favorites / Groups) -->
+      <section id="filter-empty-state" hidden class="flex-1 flex flex-col items-center justify-center px-8 py-10 text-center gap-3">
+        <div class="w-16 h-16 rounded-full bg-light-surface-container flex items-center justify-center text-light-primary">
+          <span id="filter-empty-icon" class="material-symbols-outlined text-display-lg" aria-hidden="true">mark_chat_unread</span>
+        </div>
+        <p id="filter-empty-text" class="font-body text-body-md text-light-on-surface-variant max-w-xs text-pretty" data-design-text-token="body-md"></p>
+      </section>
+
+      <!-- Authentic WhatsApp Empty State for Other Conversations -->
+      <section id="empty-conversations" class="flex-1 flex flex-col items-center justify-center px-8 py-10 text-center gap-3">
+        <div class="w-16 h-16 rounded-full bg-light-surface-container flex items-center justify-center text-light-primary">
+          <span class="material-symbols-outlined text-display-lg" aria-hidden="true">chat_bubble_outline</span>
+        </div>
+        <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">No other conversations yet</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-xs text-pretty" data-design-text-token="body-md">
+          Tap the new chat button below to start a conversation, or message Vikas RDX Owner Help above.
+        </p>
+        <div class="mt-1 flex items-center gap-1.5 text-light-outline">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Your personal messages are end-to-end encrypted</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Action Button (New Chat) -->
+    <a href="../new-chat/NewChat.html" aria-label="New chat" class="fixed bottom-24 right-4 sm:right-[calc(50%-199px)] z-20 w-14 h-14 rounded-lg bg-whatsapp-teal text-light-on-primary shadow-lg flex items-center justify-center hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_comment</span>
+    </a>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Main navigation" class="sticky bottom-0 z-20 bg-light-surface border-t border-light-surface-dim h-[72px] flex items-center justify-around px-2">
+      <a href="../chats/Chats.html" aria-current="page" class="flex flex-col items-center gap-1 flex-1 py-1">
+        <span class="px-5 py-1 rounded-full bg-nav-pill text-nav-pill-text flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">chat</span>
+        </span>
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Chats</span>
+      </a>
+      <a href="../updates/Updates.html" class="flex flex-col items-center gap-1 flex-1 py-1">
+        <span class="px-5 py-1 rounded-full text-light-on-surface-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">motion_photos_on</span>
+        </span>
+        <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Updates</span>
+      </a>
+      <a href="../calls/Calls.html" class="flex flex-col items-center gap-1 flex-1 py-1">
+        <span class="px-5 py-1 rounded-full text-light-on-surface-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+        </span>
+        <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Calls</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var overflowMenu = document.getElementById('overflow-menu');
+      var contextMenu = document.getElementById('chat-context-menu');
+      var toggleFavBtn = document.getElementById('toggle-favorite-btn');
+      var toggleFavLabel = document.getElementById('toggle-favorite-label');
+
+      menuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        contextMenu.setAttribute('hidden', '');
+        var isHidden = overflowMenu.hasAttribute('hidden');
+        if (isHidden) {
+          overflowMenu.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          overflowMenu.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('click', function () {
+        overflowMenu.setAttribute('hidden', '');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        contextMenu.setAttribute('hidden', '');
+      });
+
+      var chatList = document.getElementById('chat-list');
+      try {
+        var userGroups = JSON.parse(localStorage.getItem('rdx_user_groups') || '[]');
+        userGroups.forEach(function (grp) {
+          var li = document.createElement('li');
+          li.setAttribute('data-chat-name', (grp.name || '').toLowerCase());
+          li.setAttribute('data-pinned', 'false');
+          li.setAttribute('data-unread', 'false');
+          li.setAttribute('data-favorite', 'false');
+          li.setAttribute('data-group', 'true');
+          var avatarHtml = grp.avatar
+            ? '<img src="' + grp.avatar + '" alt="' + grp.name + '" class="w-12 h-12 rounded-full object-cover shrink-0" />'
+            : '<span class="w-12 h-12 rounded-full bg-light-surface-container flex items-center justify-center text-whatsapp-teal shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span></span>';
+          li.innerHTML =
+            '<a href="../group-chat/GroupChat.html?group=' + encodeURIComponent(grp.id) + '" class="px-page-px py-row-py flex items-center gap-3 hover:bg-light-surface-container-low active:bg-light-surface-container transition-colors duration-state-change">' +
+              avatarHtml +
+              '<div class="flex-1 min-w-0 flex flex-col gap-0.5">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="font-title text-title-md text-light-on-surface truncate">' + grp.name + '</span>' +
+                  '<span class="font-label text-label-md text-light-on-surface-variant shrink-0">Group</span>' +
+                '</div>' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="font-body text-body-md text-light-on-surface-variant truncate">' + (grp.members ? grp.members.join(', ') : 'You') + '</span>' +
+                  '<span class="fav-indicator material-symbols-outlined text-title-md text-owner-gold shrink-0" hidden aria-label="Favorite chat" style="font-variation-settings: \'FILL\' 1;">favorite</span>' +
+                '</div>' +
+              '</div>' +
+            '</a>';
+          chatList.appendChild(li);
+        });
+      } catch (e) {}
+
+      var searchInput = document.getElementById('chat-search');
+      var chatItems = document.querySelectorAll('#chat-list li');
+      var emptySection = document.getElementById('empty-conversations');
+      var filterEmptySection = document.getElementById('filter-empty-state');
+      var filterEmptyIcon = document.getElementById('filter-empty-icon');
+      var filterEmptyText = document.getElementById('filter-empty-text');
+      var activeFilter = 'all';
+      var activeContextItem = null;
+
+      var FILTER_EMPTY_MESSAGES = {
+        unread: { icon: 'mark_chat_unread', text: 'No unread chats.' },
+        favorites: { icon: 'favorite_border', text: 'No favorite chats yet. Long-press a chat to add it here.' },
+        groups: { icon: 'group', text: 'No groups yet. Tap New Chat > New Group to create one.' }
+      };
+
+      function applyFilters() {
+        var q = searchInput.value.trim().toLowerCase();
+        var visibleCount = 0;
+
+        chatItems.forEach(function (item) {
+          var name = item.getAttribute('data-chat-name') || '';
+          var matchesSearch = !q || name.indexOf(q) !== -1;
+          var matchesFilter = true;
+
+          if (activeFilter === 'unread') {
+            matchesFilter = item.getAttribute('data-unread') === 'true';
+          } else if (activeFilter === 'favorites') {
+            matchesFilter = item.getAttribute('data-favorite') === 'true';
+          } else if (activeFilter === 'groups') {
+            matchesFilter = item.getAttribute('data-group') === 'true';
+          }
+
+          var show = matchesSearch && matchesFilter;
+          item.hidden = !show;
+          if (show) visibleCount++;
+        });
+
+        if (activeFilter === 'all') {
+          filterEmptySection.setAttribute('hidden', '');
+          emptySection.hidden = q.length > 0 && visibleCount > 0;
+        } else {
+          emptySection.hidden = true;
+          if (visibleCount === 0) {
+            var cfg = FILTER_EMPTY_MESSAGES[activeFilter];
+            filterEmptyIcon.textContent = cfg.icon;
+            filterEmptyText.textContent = cfg.text;
+            filterEmptySection.removeAttribute('hidden');
+          } else {
+            filterEmptySection.setAttribute('hidden', '');
+          }
+        }
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+
+      var chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) {
+            c.setAttribute('aria-selected', 'false');
+            c.classList.remove('bg-nav-pill', 'text-nav-pill-text');
+            c.classList.add('bg-search-pill', 'text-light-on-surface-variant');
+          });
+          chip.setAttribute('aria-selected', 'true');
+          chip.classList.remove('bg-search-pill', 'text-light-on-surface-variant');
+          chip.classList.add('bg-nav-pill', 'text-nav-pill-text');
+
+          activeFilter = chip.getAttribute('data-filter') || 'all';
+          applyFilters();
+        });
+      });
+
+      function openContextMenu(item, x, y) {
+        activeContextItem = item;
+        var isFav = item.getAttribute('data-favorite') === 'true';
+        toggleFavLabel.textContent = isFav ? 'Remove from Favorites' : 'Add to Favorites';
+        contextMenu.style.left = Math.min(x, window.innerWidth - 220) + 'px';
+        contextMenu.style.top = Math.min(y, window.innerHeight - 80) + 'px';
+        contextMenu.removeAttribute('hidden');
+      }
+
+      chatItems.forEach(function (item) {
+        var pressTimer = null;
+        item.addEventListener('contextmenu', function (e) {
+          e.preventDefault();
+          openContextMenu(item, e.clientX, e.clientY);
+        });
+        item.addEventListener('pointerdown', function (e) {
+          pressTimer = setTimeout(function () {
+            openContextMenu(item, e.clientX, e.clientY);
+          }, 500);
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (evt) {
+          item.addEventListener(evt, function () {
+            clearTimeout(pressTimer);
+          });
+        });
+      });
+
+      toggleFavBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!activeContextItem) return;
+        var nextFav = activeContextItem.getAttribute('data-favorite') !== 'true';
+        activeContextItem.setAttribute('data-favorite', String(nextFav));
+        var favIcon = activeContextItem.querySelector('.fav-indicator');
+        if (favIcon) {
+          if (nextFav) favIcon.removeAttribute('hidden');
+          else favIcon.setAttribute('hidden', '');
+        }
+        contextMenu.setAttribute('hidden', '');
+        applyFilters();
+      });
+    })();
+  </script>
+
+
+</body></html>

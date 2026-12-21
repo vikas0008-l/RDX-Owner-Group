@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Group — RDX Chat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'whatsapp-green': '#1DAB61',
+        'whatsapp-teal': '#008069',
+        'chat-wallpaper': '#EFEAE2',
+        'bubble-outgoing': '#D9FDD3',
+        'bubble-incoming': '#FFFFFF',
+        'nav-pill': '#D8FDD2',
+        'nav-pill-text': '#0A3622',
+        'search-pill': '#F0F2F5',
+        'read-tick': '#53BDEB',
+        'owner-gold': '#B45309',
+        'owner-gold-bg': '#FEF3C7',
+        'encryption-bg': '#FFF5C4',
+        'encryption-text': '#54656F',
+        'light-primary': '#006552',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#008069',
+        'light-on-primary-container': '#D8FFF1',
+        'light-secondary': '#006D3A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8FDD2',
+        'light-on-secondary-container': '#0A3622',
+        'light-tertiary': '#8E4232',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111B21',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E9EDEF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F0F2F5',
+        'light-surface-container-high': '#E9EDEF',
+        'light-surface-container-highest': '#D9E4EC',
+        'light-on-surface': '#111B21',
+        'light-surface-variant': '#E9EDEF',
+        'light-on-surface-variant': '#54656F',
+        'light-outline': '#667781',
+        'light-outline-variant': '#D1D7DB',
+        'light-inverse-surface': '#202C33',
+        'light-inverse-on-surface': '#E9EDEF',
+        'light-inverse-primary': '#76D8BD',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#76D8BD',
+        'dark-on-primary': '#00382C',
+        'dark-primary-container': '#008069',
+        'dark-on-primary-container': '#D8FFF1',
+        'dark-secondary': '#5EDE8E',
+        'dark-on-secondary': '#00391B',
+        'dark-secondary-container': '#005141',
+        'dark-on-secondary-container': '#D8FFF1',
+        'dark-tertiary': '#FFB4A5',
+        'dark-on-tertiary': '#5A1B0F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B141A',
+        'dark-on-background': '#E9EDEF',
+        'dark-surface': '#0B141A',
+        'dark-surface-dim': '#0B141A',
+        'dark-surface-bright': '#202C33',
+        'dark-surface-container-lowest': '#080E12',
+        'dark-surface-container-low': '#111B21',
+        'dark-surface-container': '#1F2C34',
+        'dark-surface-container-high': '#233138',
+        'dark-surface-container-highest': '#2A3942',
+        'dark-on-surface': '#E9EDEF',
+        'dark-surface-variant': '#202C33',
+        'dark-on-surface-variant': '#8696A0',
+        'dark-outline': '#8696A0',
+        'dark-outline-variant': '#2A3942',
+        'dark-inverse-surface': '#E9EDEF',
+        'dark-inverse-on-surface': '#111B21',
+        'dark-inverse-primary': '#006B58',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'row-py': '12px',
+        'page-px': '16px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container text-light-on-surface font-body antialiased">
+  <div class="max-w-[430px] mx-auto min-h-[884px] bg-light-surface flex flex-col relative shadow-sm" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-surface-dim px-2 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a id="header-back-link" href="../new-chat/NewChat.html" aria-label="Back" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 id="header-title" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">New group</h1>
+          <span id="header-subtitle" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Add members</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- STEP 1: Select Members -->
+    <main id="step-members" class="flex-1 flex flex-col py-2 pb-24">
+      <div id="selected-chips" hidden class="px-page-px py-2.5 border-b border-light-surface-dim flex items-center gap-2 overflow-x-auto"></div>
+
+      <div class="px-page-px pt-3 pb-2">
+        <h2 class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Contacts on RDX Chat</h2>
+      </div>
+
+      <ul id="member-list" class="flex flex-col">
+        <li>
+          <label class="px-page-px py-3 flex items-center gap-3.5 hover:bg-light-surface-container-low cursor-pointer">
+            <div class="relative w-11 h-11 shrink-0">
+              <img src="images/image_1.png" alt="Vikas RDX Owner Help" class="w-11 h-11 rounded-full object-cover">
+              <span class="member-check hidden absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-whatsapp-teal text-light-on-primary border-2 border-light-surface flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-size: 13px;" aria-hidden="true">check</span>
+              </span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Vikas RDX Owner Help</span>
+                <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-sm bg-owner-gold-bg text-owner-gold font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1; font-size: 11px;" aria-hidden="true">crown</span>
+                  <span>OWNER</span>
+                </span>
+              </div>
+              <span class="font-body text-body-md text-light-on-surface-variant truncate" data-design-text-token="body-md">Official RDX Chat Owner Support</span>
+            </div>
+            <input type="checkbox" class="member-checkbox w-5 h-5 rounded text-whatsapp-teal border-light-outline focus:ring-whatsapp-teal" data-name="Vikas RDX Owner Help" data-avatar="../../uploads/whatsapp-image-2026-12-20-at-10-24-32-pm-67cbe5.jpg">
+          </label>
+        </li>
+      </ul>
+
+      <section class="flex-1 flex flex-col items-center justify-center px-8 py-8 text-center gap-2">
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-xs text-pretty" data-design-text-token="body-md">
+          Select at least one member or tap next to name your group.
+        </p>
+      </section>
+
+      <button id="next-step-btn" type="button" aria-label="Next: Group details" class="fixed bottom-6 right-4 sm:right-[calc(50%-199px)] z-20 w-14 h-14 rounded-lg bg-whatsapp-teal text-light-on-primary shadow-lg flex items-center justify-center hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_forward</span>
+      </button>
+    </main>
+
+    <!-- STEP 2: Group Name & Photo -->
+    <main id="step-details" hidden class="flex-1 flex flex-col py-4 pb-24 gap-4">
+      <div class="px-page-px flex items-center gap-4">
+        <label for="group-photo-input" class="relative w-14 h-14 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface-variant cursor-pointer shrink-0 overflow-hidden border border-light-surface-dim hover:bg-light-surface-dim">
+          <img id="group-photo-preview" src alt="Group photo preview" hidden class="w-full h-full object-cover">
+          <span id="group-photo-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">add_a_photo</span>
+          <input id="group-photo-input" type="file" accept="image/*" class="sr-only">
+        </label>
+
+        <div class="flex-1 min-w-0 border-b-2 border-whatsapp-teal pb-1.5">
+          <input id="group-name-input" type="text" maxlength="40" placeholder="Group name" aria-label="Group name" class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+        </div>
+      </div>
+
+      <div class="px-page-px flex flex-col gap-1.5">
+        <label for="group-desc-input" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Description (optional)</label>
+        <input id="group-desc-input" type="text" maxlength="120" placeholder="Add group description" class="w-full rounded-lg border border-light-outline-variant bg-light-surface px-3 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-whatsapp-teal focus:ring-0">
+      </div>
+
+      <div class="px-page-px pt-2 flex flex-col gap-2">
+        <span id="members-summary-label" class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Members: 1</span>
+        <div id="members-preview-grid" class="flex flex-wrap gap-3"></div>
+      </div>
+
+      <a id="create-group-btn" href="../group-chat/GroupChat.html" aria-label="Create group" class="fixed bottom-6 right-4 sm:right-[calc(50%-199px)] z-20 w-14 h-14 rounded-lg bg-whatsapp-teal text-light-on-primary shadow-lg flex items-center justify-center hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check</span>
+      </a>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var stepMembers = document.getElementById('step-members');
+      var stepDetails = document.getElementById('step-details');
+      var headerBack = document.getElementById('header-back-link');
+      var headerTitle = document.getElementById('header-title');
+      var headerSubtitle = document.getElementById('header-subtitle');
+      var checkboxes = document.querySelectorAll('.member-checkbox');
+      var selectedChips = document.getElementById('selected-chips');
+      var nextBtn = document.getElementById('next-step-btn');
+      var createBtn = document.getElementById('create-group-btn');
+      var photoInput = document.getElementById('group-photo-input');
+      var photoPreview = document.getElementById('group-photo-preview');
+      var photoIcon = document.getElementById('group-photo-icon');
+      var nameInput = document.getElementById('group-name-input');
+      var descInput = document.getElementById('group-desc-input');
+      var membersSummary = document.getElementById('members-summary-label');
+      var membersGrid = document.getElementById('members-preview-grid');
+
+      var groupPhotoData = '';
+
+      function getSelectedMembers() {
+        var list = [];
+        checkboxes.forEach(function (cb) {
+          if (cb.checked) {
+            list.push({
+              name: cb.getAttribute('data-name'),
+              avatar: cb.getAttribute('data-avatar')
+            });
+          }
+        });
+        return list;
+      }
+
+      function updateMemberSelection() {
+        var selected = getSelectedMembers();
+        headerSubtitle.textContent = selected.length > 0 ? selected.length + ' selected' : 'Add members';
+
+        checkboxes.forEach(function (cb) {
+          var badge = cb.closest('label').querySelector('.member-check');
+          if (cb.checked) badge.classList.remove('hidden');
+          else badge.classList.add('hidden');
+        });
+
+        selectedChips.innerHTML = '';
+        if (selected.length > 0) {
+          selectedChips.removeAttribute('hidden');
+          selected.forEach(function (m) {
+            var chip = document.createElement('span');
+            chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container text-label-md text-light-on-surface shrink-0';
+            chip.textContent = m.name;
+            selectedChips.appendChild(chip);
+          });
+        } else {
+          selectedChips.setAttribute('hidden', '');
+        }
+      }
+
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener('change', updateMemberSelection);
+      });
+
+      nextBtn.addEventListener('click', function () {
+        var selected = getSelectedMembers();
+        stepMembers.setAttribute('hidden', '');
+        stepDetails.removeAttribute('hidden');
+        headerTitle.textContent = 'New group';
+        headerSubtitle.textContent = 'Add subject';
+
+        membersSummary.textContent = 'Members: ' + (selected.length + 1);
+        membersGrid.innerHTML = '';
+
+        var youChip = document.createElement('div');
+        youChip.className = 'flex flex-col items-center gap-1 w-16 text-center';
+        youChip.innerHTML = '<div class="w-11 h-11 rounded-full bg-whatsapp-teal text-light-on-primary flex items-center justify-center font-label text-label-md">You</div><span class="font-label text-label-sm text-light-on-surface-variant truncate w-full">You</span>';
+        membersGrid.appendChild(youChip);
+
+        selected.forEach(function (m) {
+          var el = document.createElement('div');
+          el.className = 'flex flex-col items-center gap-1 w-16 text-center';
+          el.innerHTML = '<img src="' + m.avatar + '" alt="' + m.name + '" class="w-11 h-11 rounded-full object-cover" /><span class="font-label text-label-sm text-light-on-surface-variant truncate w-full">' + m.name + '</span>';
+          membersGrid.appendChild(el);
+        });
+      });
+
+      headerBack.addEventListener('click', function (e) {
+        if (!stepDetails.hasAttribute('hidden')) {
+          e.preventDefault();
+          stepDetails.setAttribute('hidden', '');
+          stepMembers.removeAttribute('hidden');
+          updateMemberSelection();
+        }
+      });
+
+      photoInput.addEventListener('change', function () {
+        var file = photoInput.files && photoInput.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          groupPhotoData = ev.target.result;
+          photoPreview.src = groupPhotoData;
+          photoPreview.removeAttribute('hidden');
+          photoIcon.setAttribute('hidden', '');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      createBtn.addEventListener('click', function () {
+        var groupName = nameInput.value.trim() || 'New RDX Group';
+        var groupDesc = descInput.value.trim() || 'Group created on RDX Chat';
+        var selected = getSelectedMembers();
+        var newGroup = {
+          id: 'grp_' + Date.now(),
+          name: groupName,
+          description: groupDesc,
+          avatar: groupPhotoData,
+          members: ['You'].concat(selected.map(function (m) { return m.name; })),
+          isOfficial: false
+        };
+
+        try {
+          var groups = JSON.parse(localStorage.getItem('rdx_user_groups') || '[]');
+          groups.push(newGroup);
+          localStorage.setItem('rdx_user_groups', JSON.stringify(groups));
+          localStorage.setItem('rdx_active_group', JSON.stringify(newGroup));
+        } catch (e) {}
+
+        createBtn.href = '../group-chat/GroupChat.html?group=' + encodeURIComponent(newGroup.id);
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RDX Owner Group — RDX Chat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'whatsapp-green': '#1DAB61',
+        'whatsapp-teal': '#008069',
+        'chat-wallpaper': '#EFEAE2',
+        'bubble-outgoing': '#D9FDD3',
+        'bubble-incoming': '#FFFFFF',
+        'nav-pill': '#D8FDD2',
+        'nav-pill-text': '#0A3622',
+        'search-pill': '#F0F2F5',
+        'read-tick': '#53BDEB',
+        'owner-gold': '#B45309',
+        'owner-gold-bg': '#FEF3C7',
+        'encryption-bg': '#FFF5C4',
+        'encryption-text': '#54656F',
+        'light-primary': '#006552',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#008069',
+        'light-on-primary-container': '#D8FFF1',
+        'light-secondary': '#006D3A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8FDD2',
+        'light-on-secondary-container': '#0A3622',
+        'light-tertiary': '#8E4232',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111B21',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E9EDEF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F0F2F5',
+        'light-surface-container-high': '#E9EDEF',
+        'light-surface-container-highest': '#D9E4EC',
+        'light-on-surface': '#111B21',
+        'light-surface-variant': '#E9EDEF',
+        'light-on-surface-variant': '#54656F',
+        'light-outline': '#667781',
+        'light-outline-variant': '#D1D7DB',
+        'light-inverse-surface': '#202C33',
+        'light-inverse-on-surface': '#E9EDEF',
+        'light-inverse-primary': '#76D8BD',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#76D8BD',
+        'dark-on-primary': '#00382C',
+        'dark-primary-container': '#008069',
+        'dark-on-primary-container': '#D8FFF1',
+        'dark-secondary': '#5EDE8E',
+        'dark-on-secondary': '#00391B',
+        'dark-secondary-container': '#005141',
+        'dark-on-secondary-container': '#D8FFF1',
+        'dark-tertiary': '#FFB4A5',
+        'dark-on-tertiary': '#5A1B0F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B141A',
+        'dark-on-background': '#E9EDEF',
+        'dark-surface': '#0B141A',
+        'dark-surface-dim': '#0B141A',
+        'dark-surface-bright': '#202C33',
+        'dark-surface-container-lowest': '#080E12',
+        'dark-surface-container-low': '#111B21',
+        'dark-surface-container': '#1F2C34',
+        'dark-surface-container-high': '#233138',
+        'dark-surface-container-highest': '#2A3942',
+        'dark-on-surface': '#E9EDEF',
+        'dark-surface-variant': '#202C33',
+        'dark-on-surface-variant': '#8696A0',
+        'dark-outline': '#8696A0',
+        'dark-outline-variant': '#2A3942',
+        'dark-inverse-surface': '#E9EDEF',
+        'dark-inverse-on-surface': '#111B21',
+        'dark-inverse-primary': '#006B58',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'row-py': '12px',
+        'page-px': '16px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .wa-wallpaper {
+      background-color: #EFEAE2;
+      background-image: radial-gradient(rgba(17, 27, 33, 0.045) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container text-light-on-surface font-body antialiased">
+  <div class="max-w-[430px] mx-auto min-h-[884px] wa-wallpaper flex flex-col relative shadow-sm" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Group Chat Top App Bar (Muted/Formal for Owner Group, Standard for User Groups) -->
+    <header id="group-header" class="sticky top-0 z-20 bg-light-surface-container border-b border-light-outline-variant px-2 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1 min-w-0 flex-1">
+        <a href="../chats/Chats.html" aria-label="Back to chats" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-dim shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <a id="group-info-link" href="../group-info/GroupInfo.html?group=owner" class="flex items-center gap-2.5 min-w-0 flex-1 py-1 rounded-md hover:bg-light-surface-dim">
+          <div id="group-avatar-wrap" class="w-10 h-10 rounded-full overflow-hidden bg-light-surface-dim flex items-center justify-center shrink-0">
+            <img id="group-avatar-img" src="images/image_1.png" alt="RDX Owner Group" class="w-10 h-10 object-cover">
+            <span id="group-avatar-fallback" hidden class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">groups</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <div class="flex items-center gap-1 min-w-0">
+              <span id="group-name" class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">RDX Owner Group</span>
+              <span id="official-verified-icon" class="material-symbols-outlined text-whatsapp-teal shrink-0" style="font-variation-settings: &#39;FILL&#39; 1; font-size: 16px;" aria-label="Verified official group">verified</span>
+              <span id="official-crown-badge" class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-owner-gold-bg text-owner-gold font-label text-label-sm shrink-0" data-design-text-token="label-sm">OFFICIAL</span>
+            </div>
+            <span id="group-subtitle" class="font-label text-label-md text-light-on-surface-variant truncate" data-design-text-token="label-md">Everyone · Tap for group info</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-0.5 shrink-0">
+        <a id="group-menu-link" href="../group-info/GroupInfo.html?group=owner" aria-label="Group info" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-dim">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">more_vert</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Group Chat Thread Area -->
+    <main id="messages-container" class="flex-1 px-3 py-4 flex flex-col gap-3 overflow-y-auto">
+      <div class="flex justify-center">
+        <span class="px-3 py-1 rounded-md bg-light-surface text-light-on-surface-variant font-label text-label-md shadow-sm" data-design-text-token="label-md">Today</span>
+      </div>
+
+      <!-- Encryption Banner -->
+      <div class="mx-auto max-w-[330px] px-3 py-2 rounded-md bg-encryption-bg text-encryption-text text-center shadow-sm flex items-start justify-center gap-1.5">
+        <span class="material-symbols-outlined text-body-md shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">lock</span>
+        <p class="font-label text-label-md leading-snug text-pretty" data-design-text-token="label-md">
+          Messages in this group are end-to-end encrypted.
+        </p>
+      </div>
+
+      <!-- Incoming Group Message with Sender Name Above Bubble -->
+      <div id="default-group-msg" class="flex justify-start">
+        <div class="max-w-[82%] rounded-lg rounded-tl-xs bg-bubble-incoming px-3 py-2 shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-md text-owner-gold" data-design-text-token="label-md">Vikas RDX Owner Help</span>
+          <p id="default-group-msg-text" class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg">
+            Welcome to RDX Owner Group! Official RDX Chat updates and community announcements appear here.
+          </p>
+          <span class="self-end font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Official</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Message Composer + Emoji Picker -->
+    <div class="sticky bottom-0 z-20 flex flex-col">
+      <div id="emoji-picker" hidden class="bg-light-surface-container-low border-t border-light-surface-dim px-3 py-3">
+        <div class="grid grid-cols-8 gap-1.5 text-center">
+          <button type="button" class="emoji-item h-9 rounded-md hover:bg-light-surface-container text-headline-md">😊</button>
+          <button type="button" class="emoji-item h-9 rounded-md hover:bg-light-surface-container text-headline-md">😂</button>
+          <button type="button" class="emoji-item h-9 rounded-md hover:bg-light-surface-container text-headline-md">❤️</button>
+          <button type="button" class="emoji-item h-9 rounded-md hover:bg-light-surface-container text-headline-md">👍</button>
+          <button type="button" class="emoji-item h-9 rounded-md hover:bg-light-surface-container text-headline-md">🙏</button>
+          <button type="button" class="emoji-item h-9 rounded-md hover:bg-light-surface-container text-headline-md">🔥</button>
+          <button type="button" class="emoji-item h-9 rounded-md hover:bg-light-surface-container text-headline-md">🎉</button>
+          <button type="button" class="emoji-item h-9 rounded-md hover:bg-light-surface-container text-headline-md">✨</button>
+        </div>
+      </div>
+
+      <footer class="px-2 py-2 flex items-end gap-2 bg-transparent">
+        <form id="composer-form" class="flex-1 min-w-0 flex items-center gap-1 bg-light-surface rounded-full px-2.5 py-1.5 shadow-sm">
+          <button id="emoji-btn" type="button" aria-label="Emoji" aria-expanded="false" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mood</span>
+          </button>
+          <input id="message-input" type="text" autocomplete="off" placeholder="Message" aria-label="Type a message" class="flex-1 min-w-0 w-full bg-transparent border-0 p-1 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          <button type="button" aria-label="Attach file" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">attach_file</span>
+          </button>
+          <button type="button" aria-label="Camera" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_camera</span>
+          </button>
+        </form>
+
+        <button id="send-btn" type="submit" form="composer-form" aria-label="Voice message or send" class="w-12 h-12 rounded-full bg-whatsapp-teal text-light-on-primary shadow-md flex items-center justify-center hover:opacity-95 active:scale-95 transition-transform duration-state-change shrink-0">
+          <span id="send-icon" class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var groupParam = params.get('group') || 'owner';
+
+      var header = document.getElementById('group-header');
+      var groupNameEl = document.getElementById('group-name');
+      var groupSubEl = document.getElementById('group-subtitle');
+      var groupImgEl = document.getElementById('group-avatar-img');
+      var groupFallback = document.getElementById('group-avatar-fallback');
+      var verifiedIcon = document.getElementById('official-verified-icon');
+      var crownBadge = document.getElementById('official-crown-badge');
+      var infoLink = document.getElementById('group-info-link');
+      var menuLink = document.getElementById('group-menu-link');
+      var defaultMsgText = document.getElementById('default-group-msg-text');
+
+      if (groupParam !== 'owner') {
+        try {
+          var groups = JSON.parse(localStorage.getItem('rdx_user_groups') || '[]');
+          var found = groups.find(function (g) { return g.id === groupParam; });
+          if (!found) {
+            var active = JSON.parse(localStorage.getItem('rdx_active_group') || '{}');
+            if (active && active.id === groupParam) found = active;
+          }
+          if (found) {
+            header.classList.remove('bg-light-surface-container', 'border-light-outline-variant');
+            header.classList.add('bg-light-surface', 'border-light-surface-dim');
+            groupNameEl.textContent = found.name;
+            groupSubEl.textContent = (found.members ? found.members.join(', ') : 'You') + ' · Tap for group info';
+            verifiedIcon.setAttribute('hidden', '');
+            crownBadge.setAttribute('hidden', '');
+            infoLink.href = '../group-info/GroupInfo.html?group=' + encodeURIComponent(found.id);
+            menuLink.href = '../group-info/GroupInfo.html?group=' + encodeURIComponent(found.id);
+            document.title = found.name + ' — RDX Chat';
+
+            if (found.avatar) {
+              groupImgEl.src = found.avatar;
+              groupImgEl.alt = found.name;
+            } else {
+              groupImgEl.setAttribute('hidden', '');
+              groupFallback.removeAttribute('hidden');
+            }
+            defaultMsgText.textContent = 'You created group "' + found.name + '".';
+          }
+        } catch (e) {}
+      }
+
+      var input = document.getElementById('message-input');
+      var sendIcon = document.getElementById('send-icon');
+      var form = document.getElementById('composer-form');
+      var container = document.getElementById('messages-container');
+      var emojiBtn = document.getElementById('emoji-btn');
+      var emojiPicker = document.getElementById('emoji-picker');
+
+      emojiBtn.addEventListener('click', function () {
+        var isHidden = emojiPicker.hasAttribute('hidden');
+        if (isHidden) {
+          emojiPicker.removeAttribute('hidden');
+          emojiBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          emojiPicker.setAttribute('hidden', '');
+          emojiBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.querySelectorAll('.emoji-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          input.value += btn.textContent;
+          sendIcon.textContent = input.value.trim().length > 0 ? 'send' : 'mic';
+          input.focus();
+        });
+      });
+
+      input.addEventListener('input', function () {
+        sendIcon.textContent = input.value.trim().length > 0 ? 'send' : 'mic';
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = input.value.trim();
+        if (!text) return;
+
+        var senderName = 'You';
+        try {
+          var selfProfile = JSON.parse(localStorage.getItem('rdx_self_profile') || '{}');
+          if (selfProfile.name) senderName = selfProfile.name;
+        } catch (err) {}
+
+        var now = new Date();
+        var hours = now.getHours();
+        var mins = String(now.getMinutes()).padStart(2, '0');
+        var ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12 || 12;
+        var timeStr = hours + ':' + mins + ' ' + ampm;
+
+        var row = document.createElement('div');
+        row.className = 'flex justify-end';
+
+        var bubble = document.createElement('div');
+        bubble.className = 'max-w-[80%] rounded-lg rounded-tr-xs bg-bubble-outgoing px-3 py-1.5 shadow-sm flex flex-col gap-0.5';
+
+        var senderSpan = document.createElement('span');
+        senderSpan.className = 'font-label text-label-sm text-whatsapp-teal';
+        senderSpan.textContent = senderName;
+
+        var bodyRow = document.createElement('div');
+        bodyRow.className = 'flex items-end gap-2';
+
+        var msgSpan = document.createElement('span');
+        msgSpan.className = 'font-body text-body-lg text-light-on-surface break-words';
+        msgSpan.textContent = text;
+
+        var meta = document.createElement('span');
+        meta.className = 'inline-flex items-center gap-0.5 text-light-on-surface-variant shrink-0 translate-y-0.5';
+
+        var timeSpan = document.createElement('span');
+        timeSpan.className = 'font-label text-label-sm tabular-nums';
+        timeSpan.textContent = timeStr;
+
+        var tick = document.createElement('span');
+        tick.className = 'material-symbols-outlined text-read-tick';
+        tick.style.fontSize = '15px';
+        tick.textContent = 'done_all';
+
+        meta.appendChild(timeSpan);
+        meta.appendChild(tick);
+        bodyRow.appendChild(msgSpan);
+        bodyRow.appendChild(meta);
+        bubble.appendChild(senderSpan);
+        bubble.appendChild(bodyRow);
+        row.appendChild(bubble);
+        container.appendChild(row);
+
+        input.value = '';
+        sendIcon.textContent = 'mic';
+        container.scrollTop = container.scrollHeight;
+      });
+    })();
+  </script>
+
+
+</body></html>
