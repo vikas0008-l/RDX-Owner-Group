@@ -1,9 +1,12 @@
-name: Build RDX Chat APK
+name: Build RDX Chat Release APK
 
 on:
   workflow_dispatch:
   push:
     branches: [ main, master ]
+
+permissions:
+  contents: write
 
 jobs:
   build-apk:
@@ -23,6 +26,13 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+
+      - name: Check versions and Stitch files
+        run: |
+          python --version
+          node -v
+          java -version
+          find . -maxdepth 4 -name "code.html" | head -n 20
 
       - name: Build merged web app from Stitch files
         run: python build_rdx_app.py
@@ -44,13 +54,61 @@ jobs:
           npx cap add android
           npx cap copy android
 
-      - name: Build Debug APK
+      - name: Prepare Release Keystore (Secrets or CI fallback)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          mkdir -p "$HOME/signing"
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$STORE_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$HOME/signing/release.keystore"
+            echo "STORE_FILE=$HOME/signing/release.keystore" >> "$GITHUB_ENV"
+            echo "STORE_PASS=$STORE_PASS" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "KEY_PASS=$KEY_PASS" >> "$GITHUB_ENV"
+          else
+            keytool -genkeypair -v \
+              -keystore "$HOME/signing/release.keystore" \
+              -storepass "rdxchat123" \
+              -alias "rdxchat" \
+              -keypass "rdxchat123" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=RDX Chat, OU=Dev, O=RDX, L=IN, S=RJ, C=IN"
+            echo "STORE_FILE=$HOME/signing/release.keystore" >> "$GITHUB_ENV"
+            echo "STORE_PASS=rdxchat123" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=rdxchat" >> "$GITHUB_ENV"
+            echo "KEY_PASS=rdxchat123" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build Debug & Signed Release APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug assembleRelease \
+            -Pandroid.injected.signing.store.file="$STORE_FILE" \
+            -Pandroid.injected.signing.store.password="$STORE_PASS" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS" \
+            --stacktrace
+
+      - name: Collect APKs for upload
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/*.apk dist/ || true
+          cp android/app/build/outputs/apk/release/*.apk dist/ || true
+          ls -la dist/
 
       - uses: actions/upload-artifact@v4
         with:
-          name: rdx-chat-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          name: rdx-chat-apks
+          path: dist/*.apk
+
+      - name: Publish GitHub Release (on workflow_dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: RDX Chat Build #${{ github.run_number }}
+          files: dist/*.apk
