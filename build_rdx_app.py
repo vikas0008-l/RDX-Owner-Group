@@ -1,5 +1,4 @@
 import json
-import os
 import re
 import shutil
 from pathlib import Path
@@ -10,7 +9,6 @@ SKIP_DIRS = {".git", ".github", "node_modules", "android", "www", "_stitch_extra
 
 
 def find_all_screens() -> dict[str, Path]:
-    """Repo ke andar jahan bhi code.html mile, un sab folders ko map karta hai."""
     found: dict[str, Path] = {}
     for code_file in ROOT.rglob("code.html"):
         if any(part in SKIP_DIRS for part in code_file.parts):
@@ -18,7 +16,6 @@ def find_all_screens() -> dict[str, Path]:
         screen_name = code_file.parent.name
         if not screen_name:
             continue
-        # Agar same naam pehle se hai to stitch_rdx_whatsapp_android_clone wale ko priority do
         if screen_name not in found or "stitch_rdx_whatsapp_android_clone" in code_file.parts:
             found[screen_name] = code_file
     return dict(sorted(found.items()))
@@ -46,13 +43,12 @@ def copy_screen_images(screen_name: str, code_file: Path, dst_www: Path):
 
 
 def rewrite_asset_paths(body: str, screen_name: str) -> str:
-    body = re.sub(
+    return re.sub(
         r'(src|href)=(["\'])(?:\./)?images/',
         rf'\1=\2assets/{screen_name}/images/',
         body,
         flags=re.IGNORECASE,
     )
-    return body
 
 
 def build():
