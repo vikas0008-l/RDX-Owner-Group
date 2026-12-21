@@ -2,97 +2,83 @@ import json
 import os
 import re
 import shutil
-import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-EXTRACT_DIR = ROOT / "_stitch_extracted"
 WWW_DIR = ROOT / "www"
+SKIP_DIRS = {".git", ".github", "node_modules", "android", "www", "_stitch_extracted", "__pycache__"}
 
 
-def maybe_extract_zip():
-    for zp in ROOT.rglob("*.zip"):
-        if "node_modules" in zp.parts or "android" in zp.parts or ".git" in zp.parts:
+def find_all_screens() -> dict[str, Path]:
+    """Repo ke andar jahan bhi code.html mile, un sab folders ko map karta hai."""
+    found: dict[str, Path] = {}
+    for code_file in ROOT.rglob("code.html"):
+        if any(part in SKIP_DIRS for part in code_file.parts):
             continue
-        try:
-            with zipfile.ZipFile(zp, "r") as zf:
-                names = zf.namelist()
-                if any(n.endswith("code.html") for n in names):
-                    if EXTRACT_DIR.exists():
-                        shutil.rmtree(EXTRACT_DIR)
-                    EXTRACT_DIR.mkdir(parents=True, exist_ok=True)
-                    zf.extractall(EXTRACT_DIR)
-                    print(f"Extracted Stitch zip: {zp}")
-                    return
-        except zipfile.BadZipFile:
+        screen_name = code_file.parent.name
+        if not screen_name:
             continue
-
-
-def find_source_root() -> Path:
-    candidates = [
-        ROOT / "stitch_rdx_whatsapp_android_clone",
-        EXTRACT_DIR / "stitch_rdx_whatsapp_android_clone",
-        EXTRACT_DIR,
-        ROOT,
-    ]
-    for c in candidates:
-        if c.exists() and (c / "chats" / "code.html").exists():
-            return c
-
-    # Fallback: search anywhere in repo for a folder containing code.html files
-    for p in ROOT.rglob("code.html"):
-        if any(skip in p.parts for skip in ("node_modules", "android", ".git", "www")):
-            continue
-        parent = p.parent.parent
-        if any((d / "code.html").exists() for d in parent.iterdir() if d.is_dir()):
-            return parent
-
-    raise FileNotFoundError(
-        "Koi code.html screens nahi mile. Repo me stitch_rdx_whatsapp_android_clone folder ya .zip upload karo."
-    )
+        # Agar same naam pehle se hai to stitch_rdx_whatsapp_android_clone wale ko priority do
+        if screen_name not in found or "stitch_rdx_whatsapp_android_clone" in code_file.parts:
+            found[screen_name] = code_file
+    return dict(sorted(found.items()))
 
 
 def extract_body(html: str) -> str:
-    m = re.search(r"<body[^>]*>([\s\S]*?)</body>", html, re.IGNORECASE)
-    body = m.group(1) if m else html
+    match = re.search(r"<body[^>]*>([\s\S]*?)</body>", html, re.IGNORECASE)
+    body = match.group(1) if match else html
     body = re.sub(r"<script[\s\S]*?</script>", "", body, flags=re.IGNORECASE)
     return body.strip()
 
 
-def copy_assets(src: Path, dst: Path):
-    for sub in src.iterdir():
-        if not sub.is_dir():
-            continue
-        imgs = sub / "images"
-        if imgs.exists():
-            target = dst / "assets" / sub.name / "images"
-            target.mkdir(parents=True, exist_ok=True)
-            for f in imgs.iterdir():
-                if f.is_file():
-                    shutil.copy2(f, target / f.name)
+def copy_screen_images(screen_name: str, code_file: Path, dst_www: Path):
+    imgs_dir = code_file.parent / "images"
+    if not imgs_dir.exists() or not imgs_dir.is_dir():
+        return
+    target = dst_www / "assets" / screen_name / "images"
+    target.mkdir(parents=True, exist_ok=True)
+    for item in imgs_dir.rglob("*"):
+        if item.is_file():
+            rel = item.relative_to(imgs_dir)
+            out_file = target / rel
+            out_file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(item, out_file)
+
+
+def rewrite_asset_paths(body: str, screen_name: str) -> str:
+    body = re.sub(
+        r'(src|href)=(["\'])(?:\./)?images/',
+        rf'\1=\2assets/{screen_name}/images/',
+        body,
+        flags=re.IGNORECASE,
+    )
+    return body
 
 
 def build():
-    maybe_extract_zip()
-    src = find_source_root()
-    print(f"Using source root: {src}")
+    screen_files = find_all_screens()
+    if not screen_files:
+        raise FileNotFoundError(
+            "Repo me koi code.html nahi mila. Check karo ki zip ke andar ke folders upload hue hain ya nahi."
+        )
 
     if WWW_DIR.exists():
         shutil.rmtree(WWW_DIR)
     WWW_DIR.mkdir(parents=True, exist_ok=True)
-    copy_assets(src, WWW_DIR)
 
-    screens = {}
-    for folder in sorted(src.iterdir()):
-        code_file = folder / "code.html"
-        if folder.is_dir() and code_file.exists():
-            raw = code_file.read_text(encoding="utf-8", errors="ignore")
-            body = extract_body(raw)
-            body = body.replace('src="images/', f'src="assets/{folder.name}/images/')
-            body = body.replace("src='images/", f"src='assets/{folder.name}/images/")
-            screens[folder.name] = body
+    screens: dict[str, str] = {}
+    for screen_name, code_file in screen_files.items():
+        copy_screen_images(screen_name, code_file, WWW_DIR)
+        raw_html = code_file.read_text(encoding="utf-8", errors="ignore")
+        body = extract_body(raw_html)
+        body = rewrite_asset_paths(body, screen_name)
+        screens[screen_name] = body
 
-    manifest = sorted(screens.keys())
+    order = list(screens.keys())
+    if "chats" in order:
+        order.remove("chats")
+        order.insert(0, "chats")
+
     index_html = f"""<!doctype html>
 <html lang="hi">
 <head>
@@ -100,24 +86,97 @@ def build():
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <title>RDX Chat</title>
   <style>
-    :root {{ --bg:#0b1115; --card:#131c22; --accent:#00a884; --text:#e9edef; --muted:#8696a0; }}
-    * {{ box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }}
-    body {{ margin:0; background:var(--bg); color:var(--text); }}
-    .topbar {{ position:sticky; top:0; z-index:50; display:flex; gap:6px; overflow-x:auto; padding:8px; background:#111b21; border-bottom:1px solid #222e35; }}
-    .topbar button {{ flex:0 0 auto; padding:6px 10px; border-radius:8px; border:1px solid #2a3942; background:#1a262e; color:#e9edef; font-size:12px; cursor:pointer; }}
-    .topbar button.active {{ background:var(--accent); color:#061310; font-weight:700; border-color:var(--accent); }}
-    .auth-box {{ max-width:420px; margin:24px auto; padding:18px; background:var(--card); border-radius:14px; border:1px solid #24323b; }}
-    .auth-box input {{ width:100%; padding:10px 12px; margin:6px 0 12px; border-radius:8px; border:1px solid #2d3d48; background:#0d1418; color:#fff; }}
-    .btn {{ width:100%; padding:11px; border:none; border-radius:8px; background:var(--accent); color:#061310; font-weight:700; cursor:pointer; }}
-    .screen-wrap {{ padding:12px; }}
-    .hidden {{ display:none; }}
-    .pill {{ font-size:11px; color:var(--muted); margin:6px 12px; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }}
+    :root {{
+      --bg: #0b1115;
+      --card: #131c22;
+      --accent: #00a884;
+      --text: #e9edef;
+      --muted: #8696a0;
+      --border: #222e35;
+    }}
+    * {{ box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }}
+    body {{ margin: 0; background: var(--bg); color: var(--text); }}
+    .topbar {{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px;
+      background: #111b21;
+      border-bottom: 1px solid var(--border);
+    }}
+    .topbar button {{
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #2a3942;
+      background: #1a262e;
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+    }}
+    .topbar button.active {{
+      background: var(--accent);
+      color: #061310;
+      font-weight: 700;
+      border-color: var(--accent);
+    }}
+    .auth-box {{
+      max-width: 420px;
+      margin: 24px auto;
+      padding: 18px;
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid #24323b;
+    }}
+    .auth-box input {{
+      width: 100%;
+      padding: 10px 12px;
+      margin: 6px 0 12px;
+      border-radius: 8px;
+      border: 1px solid #2d3d48;
+      background: #0d1418;
+      color: #fff;
+    }}
+    .btn {{
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #061310;
+      font-weight: 700;
+      cursor: pointer;
+    }}
+    .screen-wrap {{ padding: 12px; }}
+    .hidden {{ display: none; }}
+    .pill {{
+      font-size: 11px;
+      color: var(--muted);
+      margin: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }}
+    .pill button {{
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 11px;
+    }}
   </style>
 </head>
 <body>
   <div id="authScreen" class="auth-box">
     <h2 style="margin:0 0 8px;">RDX Chat Login / Register</h2>
-    <p style="margin:0 0 14px; color:#8696a0; font-size:13px;">Owner Help: 0008 • Server URL Settings me bhi badal sakte ho.</p>
+    <p style="margin:0 0 14px; color:#8696a0; font-size:13px;">
+      Owner Help: 0008 • Server URL Settings me bhi badal sakte ho.
+    </p>
     <input id="serverUrl" placeholder="https://xxxx.ngrok-free.app" />
     <input id="userName" placeholder="Naam (Name)" />
     <input id="userPhone" placeholder="Phone Number" />
@@ -132,8 +191,9 @@ def build():
     <div class="pill">
       <span id="sessionInfo">Connected</span>
       <span>
-        <button onclick="downloadBackup()" style="padding:3px 8px;border-radius:6px;border:none;background:#00a884;color:#061310;font-weight:700;cursor:pointer;">Backup ZIP</button>
-        <button onclick="logout()" style="padding:3px 8px;border-radius:6px;border:none;background:#2b3942;color:#fff;cursor:pointer;">Logout</button>
+        <button onclick="downloadBackup()" style="background:#00a884;color:#061310;font-weight:700;">Backup ZIP</button>
+        <button onclick="openScreen('server_url')" style="background:#1d2b34;color:#fff;">Server URL</button>
+        <button onclick="logout()" style="background:#2b3942;color:#fff;">Logout</button>
       </span>
     </div>
     <div class="screen-wrap" id="screenHost"></div>
@@ -141,12 +201,12 @@ def build():
 
   <script>
     const SCREENS = {json.dumps(screens, ensure_ascii=False)};
-    const ORDER = {json.dumps(manifest)};
+    const ORDER = {json.dumps(order)};
     const state = {{
       serverUrl: localStorage.getItem('rdx_server') || '',
       token: localStorage.getItem('rdx_token') || '',
       user: JSON.parse(localStorage.getItem('rdx_user') || 'null'),
-      active: ORDER.includes('chats') ? 'chats' : (ORDER[0] || '')
+      active: ORDER[0] || ''
     }};
     document.getElementById('serverUrl').value = state.serverUrl;
 
@@ -186,7 +246,8 @@ def build():
     function showApp() {{
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
-      document.getElementById('sessionInfo').textContent = `${{state.user?.name || 'User'}} (${{state.user?.phone || ''}}) • Owner 0008`;
+      document.getElementById('sessionInfo').textContent =
+        `${{state.user?.name || 'User'}} (${{state.user?.phone || ''}}) • Owner 0008`;
       renderNav();
       openScreen(state.active);
     }}
@@ -199,9 +260,10 @@ def build():
     }}
 
     function openScreen(name) {{
+      if (!SCREENS[name]) return;
       state.active = name;
       renderNav();
-      document.getElementById('screenHost').innerHTML = SCREENS[name] || '<p>Screen empty</p>';
+      document.getElementById('screenHost').innerHTML = SCREENS[name];
     }}
 
     async function downloadBackup() {{
@@ -229,7 +291,7 @@ def build():
 </html>
 """
     (WWW_DIR / "index.html").write_text(index_html, encoding="utf-8")
-    print(f"Built www/index.html with {len(screens)} screens from {src}")
+    print(f"Built www/index.html with {len(screens)} screens: {', '.join(order)}")
 
 
 if __name__ == "__main__":
