@@ -22,26 +22,35 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
-      - name: Build merged web app from Stitch zip files
+      - name: Build merged web app from Stitch files
         run: python build_rdx_app.py
 
       - name: Setup Capacitor Android
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "RDX Chat" "com.rdxffyt.chat" --web-dir www
+          npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.rdxffyt.chat",
+            "appName": "RDX Chat",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "https"
+            }
+          }
+          EOF
           npx cap add android
           npx cap copy android
 
-      - name: Build APK
+      - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug assembleRelease
+          ./gradlew assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
-          name: rdx-chat-apks
-          path: android/app/build/outputs/apk/**/*.apk
+          name: rdx-chat-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
